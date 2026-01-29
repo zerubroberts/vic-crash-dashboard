@@ -33,7 +33,7 @@ export function Dashboard() {
         setLoading(true);
         setLoadProgress(20);
         
-        const records = await loadCrashData('/data/victorian_road_crash_data.csv');
+        const records = await loadCrashData('/victorian_road_crash_data.csv');
         setLoadProgress(60);
         
         setData(records);
