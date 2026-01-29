@@ -1,0 +1,45 @@
+{
+  "mostDangerousDay": {
+    "day": "Friday",
+    "crashes": 30262
+  },
+  "mostDangerousHour": {
+    "hour": "15:00",
+    "crashes": 15706
+  },
+  "mostDangerousMonth": {
+    "month": "Mar",
+    "crashes": 18869
+  },
+  "safestDay": {
+    "day": "Sunday",
+    "crashes": 23172
+  },
+  "fatalityRate": "1.80",
+  "mostCommonType": {
+    "type": "Collision with vehicle",
+    "count": 124694
+  },
+  "mostDangerousRegion": {
+    "region": "INNER METRO",
+    "crashes": 76004,
+    "fatalities": 652,
+    "serious": 27229
+  },
+  "yearWithMostCrashes": {
+    "year": "2016",
+    "crashes": 15779,
+    "fatalities": 290,
+    "serious": 6787,
+    "other": 13574
+  },
+  "yearWithMostFatalities": {
+    "year": "2023",
+    "crashes": 15532,
+    "fatalities": 295,
+    "serious": 5849,
+    "other": 13672
+  },
+  "darkConditionCrashes": 41907,
+  "intersectionCrashes": 191314
+}
