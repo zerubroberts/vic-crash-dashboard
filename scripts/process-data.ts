@@ -1,5 +1,6 @@
-import * as fs from 'fs';
-import * as path from 'path';
+import fs from 'fs';
+import path from 'path';
+import Papa from 'papaparse';
 
 interface CrashRecord {
   ACCIDENT_NO: string;
@@ -7,7 +8,6 @@ interface CrashRecord {
   ACCIDENT_TIME: string;
   ACCIDENT_TYPE: string;
   DAY_OF_WEEK: string;
-  DCA_CODE_DESCRIPTION: string;
   LIGHT_CONDITION: string;
   ROAD_GEOMETRY: string;
   SEVERITY: string;
@@ -18,360 +18,277 @@ interface CrashRecord {
   LATITUDE: string;
   LONGITUDE: string;
   TOTAL_PERSONS: string;
-  INJ_OR_FATAL: string;
   FATALITY: string;
   SERIOUSINJURY: string;
   OTHERINJURY: string;
-  NONINJURED: string;
   MALES: string;
   FEMALES: string;
   BICYCLIST: string;
   PEDESTRIAN: string;
-  DRIVER: string;
   MOTORCYCLIST: string;
+  DRIVER: string;
+  PASSENGER: string;
+  OLD_DRIVER_75_AND_OVER: string;
+  YOUNG_DRIVER_18_25: string;
+  NO_OF_VEHICLES: string;
   HEAVYVEHICLE: string;
   PASSENGERVEHICLE: string;
   MOTORCYCLE: string;
-  NO_OF_VEHICLES: string;
-  YOUNG_DRIVER_18_25: string;
-  OLD_DRIVER_75_AND_OVER: string;
   DEG_URBAN_NAME: string;
+  DIVIDED: string;
   STAT_DIV_NAME: string;
-  RUN_OFFROAD: string;
 }
 
-function parseCSV(content: string): CrashRecord[] {
-  const lines = content.split('\n');
-  const headers = lines[0].split(',').map(h => h.trim().replace(/\r$/, ''));
-  
-  return lines.slice(1).filter(line => line.trim()).map(line => {
-    const values: string[] = [];
-    let current = '';
-    let inQuotes = false;
-    
-    for (let i = 0; i < line.length; i++) {
-      const char = line[i];
-      if (char === '"') {
-        inQuotes = !inQuotes;
-      } else if (char === ',' && !inQuotes) {
-        values.push(current.trim().replace(/\r$/, ''));
-        current = '';
-      } else {
-        current += char;
-      }
-    }
-    values.push(current.trim().replace(/\r$/, ''));
-    
-    const record: Record<string, string> = {};
-    headers.forEach((header, i) => {
-      record[header] = values[i] || '';
-    });
-    return record as unknown as CrashRecord;
-  });
+interface ProcessedCrash {
+  id: string;
+  date: string;
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  dayOfWeek: string;
+  type: string;
+  severity: string;
+  speedZone: string;
+  lightCondition: string;
+  roadGeometry: string;
+  lat: number;
+  lng: number;
+  lga: string;
+  region: string;
+  fatalities: number;
+  seriousInjuries: number;
+  otherInjuries: number;
+  totalPersons: number;
+  males: number;
+  females: number;
+  bicyclists: number;
+  pedestrians: number;
+  motorcyclists: number;
+  drivers: number;
+  passengers: number;
+  oldDrivers: number;
+  youngDrivers: number;
+  vehicles: number;
+  heavyVehicles: number;
+  passengerVehicles: number;
+  motorcycles: number;
+  urbanArea: string;
+  divided: string;
+  statDiv: string;
 }
 
-function processData() {
-  const csvPath = path.join(__dirname, '../data/victorian_road_crash_data.csv');
-  const outputDir = path.join(__dirname, '../public/data');
+const inputPath = path.join(__dirname, '../data/victorian_road_crash_data.csv');
+const outputPath = path.join(__dirname, '../public/data/crashes.json');
+
+console.log('Reading CSV file...');
+const csvContent = fs.readFileSync(inputPath, 'utf-8');
+
+console.log('Parsing CSV...');
+const { data } = Papa.parse<CrashRecord>(csvContent, {
+  header: true,
+  skipEmptyLines: true,
+});
+
+console.log(`Parsed ${data.length} records`);
+
+// Process and clean data
+const processed: ProcessedCrash[] = [];
+const yearStats: Record<number, { total: number; fatal: number; serious: number }> = {};
+const monthStats: Record<string, number> = {};
+const hourStats: Record<number, number> = {};
+const dayStats: Record<string, number> = {};
+const severityStats: Record<string, number> = {};
+const typeStats: Record<string, number> = {};
+const lightStats: Record<string, number> = {};
+const speedZoneStats: Record<string, number> = {};
+const regionStats: Record<string, { total: number; fatal: number }> = {};
+const lgaStats: Record<string, { total: number; fatal: number; lat: number; lng: number }> = {};
+
+for (const row of data) {
+  const lat = parseFloat(row.LATITUDE);
+  const lng = parseFloat(row.LONGITUDE);
   
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
+  // Skip invalid coordinates
+  if (isNaN(lat) || isNaN(lng) || lat === 0 || lng === 0) continue;
+  if (lat < -40 || lat > -34 || lng < 140 || lng > 150) continue;
+  
+  const [year, month, day] = row.ACCIDENT_DATE.split('-').map(Number);
+  const timeParts = row.ACCIDENT_TIME?.split(':') || ['12', '00'];
+  const hour = parseInt(timeParts[0]) || 12;
+  
+  const fatalities = parseInt(row.FATALITY) || 0;
+  const seriousInjuries = parseInt(row.SERIOUSINJURY) || 0;
+  const otherInjuries = parseInt(row.OTHERINJURY) || 0;
+  
+  const crash: ProcessedCrash = {
+    id: row.ACCIDENT_NO,
+    date: row.ACCIDENT_DATE,
+    year,
+    month,
+    day,
+    hour,
+    dayOfWeek: row.DAY_OF_WEEK,
+    type: row.ACCIDENT_TYPE,
+    severity: row.SEVERITY,
+    speedZone: row.SPEED_ZONE,
+    lightCondition: row.LIGHT_CONDITION,
+    roadGeometry: row.ROAD_GEOMETRY,
+    lat,
+    lng,
+    lga: row.LGA_NAME,
+    region: row.DTP_REGION,
+    fatalities,
+    seriousInjuries,
+    otherInjuries,
+    totalPersons: parseInt(row.TOTAL_PERSONS) || 0,
+    males: parseInt(row.MALES) || 0,
+    females: parseInt(row.FEMALES) || 0,
+    bicyclists: parseInt(row.BICYCLIST) || 0,
+    pedestrians: parseInt(row.PEDESTRIAN) || 0,
+    motorcyclists: parseInt(row.MOTORCYCLIST) || 0,
+    drivers: parseInt(row.DRIVER) || 0,
+    passengers: parseInt(row.PASSENGER) || 0,
+    oldDrivers: parseInt(row.OLD_DRIVER_75_AND_OVER) || 0,
+    youngDrivers: parseInt(row.YOUNG_DRIVER_18_25) || 0,
+    vehicles: parseInt(row.NO_OF_VEHICLES) || 0,
+    heavyVehicles: parseInt(row.HEAVYVEHICLE) || 0,
+    passengerVehicles: parseInt(row.PASSENGERVEHICLE) || 0,
+    motorcycles: parseInt(row.MOTORCYCLE) || 0,
+    urbanArea: row.DEG_URBAN_NAME,
+    divided: row.DIVIDED,
+    statDiv: row.STAT_DIV_NAME,
+  };
+  
+  processed.push(crash);
+  
+  // Aggregate stats
+  if (!yearStats[year]) yearStats[year] = { total: 0, fatal: 0, serious: 0 };
+  yearStats[year].total++;
+  if (fatalities > 0) yearStats[year].fatal++;
+  if (seriousInjuries > 0) yearStats[year].serious++;
+  
+  const monthKey = `${year}-${month.toString().padStart(2, '0')}`;
+  monthStats[monthKey] = (monthStats[monthKey] || 0) + 1;
+  
+  hourStats[hour] = (hourStats[hour] || 0) + 1;
+  dayStats[row.DAY_OF_WEEK] = (dayStats[row.DAY_OF_WEEK] || 0) + 1;
+  severityStats[row.SEVERITY] = (severityStats[row.SEVERITY] || 0) + 1;
+  typeStats[row.ACCIDENT_TYPE] = (typeStats[row.ACCIDENT_TYPE] || 0) + 1;
+  lightStats[row.LIGHT_CONDITION] = (lightStats[row.LIGHT_CONDITION] || 0) + 1;
+  speedZoneStats[row.SPEED_ZONE] = (speedZoneStats[row.SPEED_ZONE] || 0) + 1;
+  
+  if (!regionStats[row.DTP_REGION]) regionStats[row.DTP_REGION] = { total: 0, fatal: 0 };
+  regionStats[row.DTP_REGION].total++;
+  if (fatalities > 0) regionStats[row.DTP_REGION].fatal++;
+  
+  if (!lgaStats[row.LGA_NAME]) lgaStats[row.LGA_NAME] = { total: 0, fatal: 0, lat: 0, lng: 0 };
+  lgaStats[row.LGA_NAME].total++;
+  if (fatalities > 0) lgaStats[row.LGA_NAME].fatal++;
+  lgaStats[row.LGA_NAME].lat = lat;
+  lgaStats[row.LGA_NAME].lng = lng;
+}
+
+console.log(`Processed ${processed.length} valid records`);
+
+// Create output directory
+const outputDir = path.dirname(outputPath);
+if (!fs.existsSync(outputDir)) {
+  fs.mkdirSync(outputDir, { recursive: true });
+}
+
+// Save aggregated stats (smaller file for quick loading)
+const stats = {
+  totalCrashes: processed.length,
+  totalFatalities: processed.reduce((sum, c) => sum + c.fatalities, 0),
+  totalSeriousInjuries: processed.reduce((sum, c) => sum + c.seriousInjuries, 0),
+  dateRange: {
+    start: processed.reduce((min, c) => c.date < min ? c.date : min, processed[0].date),
+    end: processed.reduce((max, c) => c.date > max ? c.date : max, processed[0].date),
+  },
+  byYear: Object.entries(yearStats)
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([year, stats]) => ({ year: Number(year), ...stats })),
+  byMonth: Object.entries(monthStats)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([month, count]) => ({ month, count })),
+  byHour: Array.from({ length: 24 }, (_, i) => ({ hour: i, count: hourStats[i] || 0 })),
+  byDay: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    .map(day => ({ day, count: dayStats[day] || 0 })),
+  bySeverity: Object.entries(severityStats)
+    .sort(([, a], [, b]) => b - a)
+    .map(([severity, count]) => ({ severity, count })),
+  byType: Object.entries(typeStats)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 15)
+    .map(([type, count]) => ({ type, count })),
+  byLight: Object.entries(lightStats)
+    .sort(([, a], [, b]) => b - a)
+    .map(([condition, count]) => ({ condition, count })),
+  bySpeedZone: Object.entries(speedZoneStats)
+    .sort(([, a], [, b]) => b - a)
+    .map(([zone, count]) => ({ zone, count })),
+  byRegion: Object.entries(regionStats)
+    .sort(([, a], [, b]) => b.total - a.total)
+    .map(([region, stats]) => ({ region, ...stats })),
+  byLga: Object.entries(lgaStats)
+    .sort(([, a], [, b]) => b.total - a.total)
+    .slice(0, 50)
+    .map(([lga, stats]) => ({ lga, ...stats })),
+};
+
+fs.writeFileSync(
+  path.join(outputDir, 'stats.json'),
+  JSON.stringify(stats, null, 2)
+);
+
+// Save sample of crashes for map (limit to most recent/severe for performance)
+const mapData = processed
+  .filter(c => c.fatalities > 0 || c.seriousInjuries > 0 || c.year >= 2020)
+  .slice(0, 50000)
+  .map(c => ({
+    id: c.id,
+    lat: c.lat,
+    lng: c.lng,
+    severity: c.severity,
+    year: c.year,
+    type: c.type,
+    fatalities: c.fatalities,
+    seriousInjuries: c.seriousInjuries,
+    lga: c.lga,
+  }));
+
+fs.writeFileSync(
+  path.join(outputDir, 'map-data.json'),
+  JSON.stringify(mapData)
+);
+
+// Save heatmap data (aggregated grid)
+const gridSize = 0.02; // ~2km grid cells
+const heatmapGrid: Record<string, { lat: number; lng: number; count: number; fatal: number }> = {};
+
+for (const crash of processed) {
+  const gridLat = Math.floor(crash.lat / gridSize) * gridSize + gridSize / 2;
+  const gridLng = Math.floor(crash.lng / gridSize) * gridSize + gridSize / 2;
+  const key = `${gridLat.toFixed(3)},${gridLng.toFixed(3)}`;
+  
+  if (!heatmapGrid[key]) {
+    heatmapGrid[key] = { lat: gridLat, lng: gridLng, count: 0, fatal: 0 };
   }
-  
-  console.log('Reading CSV...');
-  const content = fs.readFileSync(csvPath, 'utf-8');
-  const records = parseCSV(content);
-  console.log(`Parsed ${records.length} records`);
-  
-  // Summary stats
-  const summary = {
-    totalCrashes: records.length,
-    totalFatalities: 0,
-    totalSeriousInjuries: 0,
-    totalOtherInjuries: 0,
-    totalPersonsInvolved: 0,
-    dateRange: { min: '', max: '' },
-  };
-  
-  // Aggregations
-  const byYear: Record<string, { crashes: number; fatalities: number; serious: number; other: number }> = {};
-  const byMonth: Record<string, number> = {};
-  const byDayOfWeek: Record<string, number> = {};
-  const byHour: Record<string, number> = {};
-  const bySeverity: Record<string, number> = {};
-  const byType: Record<string, number> = {};
-  const byLightCondition: Record<string, number> = {};
-  const bySpeedZone: Record<string, number> = {};
-  const byRegion: Record<string, { crashes: number; fatalities: number; serious: number }> = {};
-  const byLGA: Record<string, { crashes: number; fatalities: number; serious: number; lat: number; lng: number }> = {};
-  const byRoadGeometry: Record<string, number> = {};
-  const byUrbanType: Record<string, number> = {};
-  
-  // Vehicle involvement
-  const vehicleTypes = {
-    pedestrian: 0,
-    cyclist: 0,
-    motorcyclist: 0,
-    heavyVehicle: 0,
-    passengerVehicle: 0,
-  };
-  
-  // Demographics
-  const demographics = {
-    male: 0,
-    female: 0,
-    youngDrivers: 0,
-    oldDrivers: 0,
-  };
-  
-  // Hotspot data (sample for map)
-  const hotspots: { lat: number; lng: number; severity: string; date: string; type: string; road: string }[] = [];
-  
-  // Road rankings
-  const roadCrashes: Record<string, { crashes: number; fatalities: number; serious: number }> = {};
-  
-  let dates: string[] = [];
-  
-  records.forEach((record, i) => {
-    if (!record.ACCIDENT_DATE) return;
-    
-    const date = record.ACCIDENT_DATE;
-    dates.push(date);
-    
-    const year = date.split('-')[0];
-    const month = date.split('-')[1];
-    const fatalities = parseInt(record.FATALITY) || 0;
-    const serious = parseInt(record.SERIOUSINJURY) || 0;
-    const other = parseInt(record.OTHERINJURY) || 0;
-    const persons = parseInt(record.TOTAL_PERSONS) || 0;
-    
-    summary.totalFatalities += fatalities;
-    summary.totalSeriousInjuries += serious;
-    summary.totalOtherInjuries += other;
-    summary.totalPersonsInvolved += persons;
-    
-    // By year
-    if (!byYear[year]) byYear[year] = { crashes: 0, fatalities: 0, serious: 0, other: 0 };
-    byYear[year].crashes++;
-    byYear[year].fatalities += fatalities;
-    byYear[year].serious += serious;
-    byYear[year].other += other;
-    
-    // By month
-    byMonth[month] = (byMonth[month] || 0) + 1;
-    
-    // By day of week
-    const day = record.DAY_OF_WEEK;
-    byDayOfWeek[day] = (byDayOfWeek[day] || 0) + 1;
-    
-    // By hour
-    if (record.ACCIDENT_TIME) {
-      const hour = record.ACCIDENT_TIME.split(':')[0];
-      byHour[hour] = (byHour[hour] || 0) + 1;
-    }
-    
-    // By severity
-    const severity = record.SEVERITY || 'Unknown';
-    bySeverity[severity] = (bySeverity[severity] || 0) + 1;
-    
-    // By type
-    const type = record.ACCIDENT_TYPE || 'Unknown';
-    byType[type] = (byType[type] || 0) + 1;
-    
-    // By light condition
-    const light = record.LIGHT_CONDITION || 'Unknown';
-    byLightCondition[light] = (byLightCondition[light] || 0) + 1;
-    
-    // By speed zone
-    const speed = record.SPEED_ZONE || 'Unknown';
-    bySpeedZone[speed] = (bySpeedZone[speed] || 0) + 1;
-    
-    // By region
-    const region = record.DTP_REGION || 'Unknown';
-    if (!byRegion[region]) byRegion[region] = { crashes: 0, fatalities: 0, serious: 0 };
-    byRegion[region].crashes++;
-    byRegion[region].fatalities += fatalities;
-    byRegion[region].serious += serious;
-    
-    // By LGA
-    const lga = record.LGA_NAME || 'Unknown';
-    const lat = parseFloat(record.LATITUDE);
-    const lng = parseFloat(record.LONGITUDE);
-    if (!byLGA[lga]) byLGA[lga] = { crashes: 0, fatalities: 0, serious: 0, lat: 0, lng: 0 };
-    byLGA[lga].crashes++;
-    byLGA[lga].fatalities += fatalities;
-    byLGA[lga].serious += serious;
-    if (lat && lng && !byLGA[lga].lat) {
-      byLGA[lga].lat = lat;
-      byLGA[lga].lng = lng;
-    }
-    
-    // By road geometry
-    const geometry = record.ROAD_GEOMETRY || 'Unknown';
-    byRoadGeometry[geometry] = (byRoadGeometry[geometry] || 0) + 1;
-    
-    // By urban type
-    const urban = record.DEG_URBAN_NAME || 'Unknown';
-    byUrbanType[urban] = (byUrbanType[urban] || 0) + 1;
-    
-    // Vehicle types
-    if (parseInt(record.PEDESTRIAN) > 0) vehicleTypes.pedestrian++;
-    if (parseInt(record.BICYCLIST) > 0) vehicleTypes.cyclist++;
-    if (parseInt(record.MOTORCYCLIST) > 0) vehicleTypes.motorcyclist++;
-    if (parseInt(record.HEAVYVEHICLE) > 0) vehicleTypes.heavyVehicle++;
-    if (parseInt(record.PASSENGERVEHICLE) > 0) vehicleTypes.passengerVehicle++;
-    
-    // Demographics
-    demographics.male += parseInt(record.MALES) || 0;
-    demographics.female += parseInt(record.FEMALES) || 0;
-    demographics.youngDrivers += parseInt(record.YOUNG_DRIVER_18_25) || 0;
-    demographics.oldDrivers += parseInt(record.OLD_DRIVER_75_AND_OVER) || 0;
-    
-    // Road crashes
-    const road = record.ROAD_NAME || 'Unknown';
-    if (road !== 'Unknown' && road.length > 0) {
-      if (!roadCrashes[road]) roadCrashes[road] = { crashes: 0, fatalities: 0, serious: 0 };
-      roadCrashes[road].crashes++;
-      roadCrashes[road].fatalities += fatalities;
-      roadCrashes[road].serious += serious;
-    }
-    
-    // Sample hotspots (every 50th record with valid coords for fatal/serious)
-    if (lat && lng && (fatalities > 0 || serious > 0) && i % 10 === 0) {
-      hotspots.push({
-        lat,
-        lng,
-        severity: fatalities > 0 ? 'Fatal' : 'Serious',
-        date,
-        type: record.ACCIDENT_TYPE,
-        road: record.ROAD_NAME,
-      });
-    }
-  });
-  
-  dates.sort();
-  summary.dateRange = { min: dates[0], max: dates[dates.length - 1] };
-  
-  // Format data for charts
-  const yearData = Object.entries(byYear)
-    .map(([year, data]) => ({ year, ...data }))
-    .sort((a, b) => a.year.localeCompare(b.year));
-  
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const monthData = Object.entries(byMonth)
-    .map(([month, count]) => ({ month: monthNames[parseInt(month) - 1], crashes: count }))
-    .sort((a, b) => monthNames.indexOf(a.month) - monthNames.indexOf(b.month));
-  
-  const dayOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  const dayData = Object.entries(byDayOfWeek)
-    .map(([day, count]) => ({ day, crashes: count }))
-    .sort((a, b) => dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day));
-  
-  const hourData = Object.entries(byHour)
-    .map(([hour, count]) => ({ hour: `${hour}:00`, crashes: count }))
-    .sort((a, b) => parseInt(a.hour) - parseInt(b.hour));
-  
-  const severityData = Object.entries(bySeverity)
-    .map(([severity, count]) => ({ severity, count }))
-    .sort((a, b) => b.count - a.count);
-  
-  const typeData = Object.entries(byType)
-    .map(([type, count]) => ({ type, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 10);
-  
-  const lightData = Object.entries(byLightCondition)
-    .map(([condition, count]) => ({ condition, count }))
-    .sort((a, b) => b.count - a.count);
-  
-  const speedData = Object.entries(bySpeedZone)
-    .map(([zone, count]) => ({ zone, count }))
-    .filter(d => d.zone !== 'Not known' && d.zone !== 'Unknown')
-    .sort((a, b) => {
-      const aNum = parseInt(a.zone) || 999;
-      const bNum = parseInt(b.zone) || 999;
-      return aNum - bNum;
-    });
-  
-  const regionData = Object.entries(byRegion)
-    .map(([region, data]) => ({ region, ...data }))
-    .sort((a, b) => b.crashes - a.crashes);
-  
-  const lgaData = Object.entries(byLGA)
-    .map(([lga, data]) => ({ lga, ...data }))
-    .filter(d => d.lat && d.lng)
-    .sort((a, b) => b.crashes - a.crashes)
-    .slice(0, 50);
-  
-  const geometryData = Object.entries(byRoadGeometry)
-    .map(([geometry, count]) => ({ geometry, count }))
-    .sort((a, b) => b.count - a.count);
-  
-  const urbanData = Object.entries(byUrbanType)
-    .map(([type, count]) => ({ type, count }))
-    .filter(d => d.type !== 'Unknown' && d.type.length > 0)
-    .sort((a, b) => b.count - a.count);
-  
-  // Top dangerous roads
-  const topRoads = Object.entries(roadCrashes)
-    .map(([road, data]) => ({ road, ...data }))
-    .sort((a, b) => b.fatalities + b.serious - (a.fatalities + a.serious))
-    .slice(0, 20);
-  
-  // Write all data files
-  const output = {
-    summary,
-    yearData,
-    monthData,
-    dayData,
-    hourData,
-    severityData,
-    typeData,
-    lightData,
-    speedData,
-    regionData,
-    lgaData,
-    geometryData,
-    urbanData,
-    vehicleTypes,
-    demographics,
-    topRoads,
-    hotspots: hotspots.slice(0, 5000), // Limit for performance
-  };
-  
-  fs.writeFileSync(path.join(outputDir, 'dashboard-data.json'), JSON.stringify(output, null, 2));
-  console.log('Written dashboard-data.json');
-  
-  // Generate key insights
-  const insights = {
-    mostDangerousDay: dayData.reduce((a, b) => a.crashes > b.crashes ? a : b),
-    mostDangerousHour: hourData.reduce((a, b) => a.crashes > b.crashes ? a : b),
-    mostDangerousMonth: monthData.reduce((a, b) => a.crashes > b.crashes ? a : b),
-    safestDay: dayData.reduce((a, b) => a.crashes < b.crashes ? a : b),
-    fatalityRate: ((summary.totalFatalities / summary.totalCrashes) * 100).toFixed(2),
-    mostCommonType: typeData[0],
-    mostDangerousRegion: regionData.reduce((a, b) => 
-      (a.fatalities + a.serious) > (b.fatalities + b.serious) ? a : b
-    ),
-    yearWithMostCrashes: yearData.reduce((a, b) => a.crashes > b.crashes ? a : b),
-    yearWithMostFatalities: yearData.reduce((a, b) => a.fatalities > b.fatalities ? a : b),
-    darkConditionCrashes: lightData.filter(d => d.condition.includes('Dark')).reduce((sum, d) => sum + d.count, 0),
-    intersectionCrashes: geometryData.filter(d => d.geometry.includes('intersection')).reduce((sum, d) => sum + d.count, 0),
-  };
-  
-  fs.writeFileSync(path.join(outputDir, 'insights.json'), JSON.stringify(insights, null, 2));
-  console.log('Written insights.json');
-  
-  console.log('\n=== KEY INSIGHTS ===');
-  console.log(`Total crashes: ${summary.totalCrashes.toLocaleString()}`);
-  console.log(`Total fatalities: ${summary.totalFatalities.toLocaleString()}`);
-  console.log(`Total serious injuries: ${summary.totalSeriousInjuries.toLocaleString()}`);
-  console.log(`Date range: ${summary.dateRange.min} to ${summary.dateRange.max}`);
-  console.log(`Most dangerous day: ${insights.mostDangerousDay.day} (${insights.mostDangerousDay.crashes.toLocaleString()} crashes)`);
-  console.log(`Most dangerous hour: ${insights.mostDangerousHour.hour} (${insights.mostDangerousHour.crashes.toLocaleString()} crashes)`);
-  console.log(`Most dangerous month: ${insights.mostDangerousMonth.month} (${insights.mostDangerousMonth.crashes.toLocaleString()} crashes)`);
-  console.log(`Most common crash type: ${insights.mostCommonType.type} (${insights.mostCommonType.count.toLocaleString()} crashes)`);
-  console.log(`Crashes in dark conditions: ${insights.darkConditionCrashes.toLocaleString()}`);
+  heatmapGrid[key].count++;
+  if (crash.fatalities > 0) heatmapGrid[key].fatal++;
 }
 
-processData();
+const heatmapData = Object.values(heatmapGrid)
+  .filter(cell => cell.count >= 3)
+  .sort((a, b) => b.count - a.count);
+
+fs.writeFileSync(
+  path.join(outputDir, 'heatmap.json'),
+  JSON.stringify(heatmapData)
+);
+
+console.log('Data processing complete!');
+console.log(`Stats: ${path.join(outputDir, 'stats.json')}`);
+console.log(`Map data: ${path.join(outputDir, 'map-data.json')} (${mapData.length} points)`);
+console.log(`Heatmap: ${path.join(outputDir, 'heatmap.json')} (${heatmapData.length} cells)`);

@@ -1,0 +1,1403 @@
+{
+  "totalCrashes": 191694,
+  "totalFatalities": 3446,
+  "totalSeriousInjuries": 78195,
+  "dateRange": {
+    "start": "2012-01-01",
+    "end": "2025-05-31"
+  },
+  "byYear": [
+    {
+      "year": 2012,
+      "total": 13881,
+      "fatal": 261,
+      "serious": 4787
+    },
+    {
+      "year": 2013,
+      "total": 14017,
+      "fatal": 225,
+      "serious": 4841
+    },
+    {
+      "year": 2014,
+      "total": 14503,
+      "fatal": 223,
+      "serious": 5219
+    },
+    {
+      "year": 2015,
+      "total": 15684,
+      "fatal": 231,
+      "serious": 5501
+    },
+    {
+      "year": 2016,
+      "total": 15774,
+      "fatal": 275,
+      "serious": 5876
+    },
+    {
+      "year": 2017,
+      "total": 13344,
+      "fatal": 240,
+      "serious": 5594
+    },
+    {
+      "year": 2018,
+      "total": 12752,
+      "fatal": 202,
+      "serious": 5606
+    },
+    {
+      "year": 2019,
+      "total": 14381,
+      "fatal": 248,
+      "serious": 5742
+    },
+    {
+      "year": 2020,
+      "total": 12168,
+      "fatal": 195,
+      "serious": 4674
+    },
+    {
+      "year": 2021,
+      "total": 14009,
+      "fatal": 216,
+      "serious": 5046
+    },
+    {
+      "year": 2022,
+      "total": 15032,
+      "fatal": 239,
+      "serious": 4826
+    },
+    {
+      "year": 2023,
+      "total": 15532,
+      "fatal": 261,
+      "serious": 5154
+    },
+    {
+      "year": 2024,
+      "total": 14632,
+      "fatal": 271,
+      "serious": 3993
+    },
+    {
+      "year": 2025,
+      "total": 5985,
+      "fatal": 120,
+      "serious": 1347
+    }
+  ],
+  "byMonth": [
+    {
+      "month": "2012-01",
+      "count": 1077
+    },
+    {
+      "month": "2012-02",
+      "count": 1238
+    },
+    {
+      "month": "2012-03",
+      "count": 1244
+    },
+    {
+      "month": "2012-04",
+      "count": 1214
+    },
+    {
+      "month": "2012-05",
+      "count": 1275
+    },
+    {
+      "month": "2012-06",
+      "count": 1102
+    },
+    {
+      "month": "2012-07",
+      "count": 1104
+    },
+    {
+      "month": "2012-08",
+      "count": 1165
+    },
+    {
+      "month": "2012-09",
+      "count": 1047
+    },
+    {
+      "month": "2012-10",
+      "count": 1170
+    },
+    {
+      "month": "2012-11",
+      "count": 1141
+    },
+    {
+      "month": "2012-12",
+      "count": 1104
+    },
+    {
+      "month": "2013-01",
+      "count": 1023
+    },
+    {
+      "month": "2013-02",
+      "count": 1192
+    },
+    {
+      "month": "2013-03",
+      "count": 1247
+    },
+    {
+      "month": "2013-04",
+      "count": 1172
+    },
+    {
+      "month": "2013-05",
+      "count": 1258
+    },
+    {
+      "month": "2013-06",
+      "count": 1174
+    },
+    {
+      "month": "2013-07",
+      "count": 1110
+    },
+    {
+      "month": "2013-08",
+      "count": 1124
+    },
+    {
+      "month": "2013-09",
+      "count": 1121
+    },
+    {
+      "month": "2013-10",
+      "count": 1220
+    },
+    {
+      "month": "2013-11",
+      "count": 1196
+    },
+    {
+      "month": "2013-12",
+      "count": 1180
+    },
+    {
+      "month": "2014-01",
+      "count": 1109
+    },
+    {
+      "month": "2014-02",
+      "count": 1159
+    },
+    {
+      "month": "2014-03",
+      "count": 1355
+    },
+    {
+      "month": "2014-04",
+      "count": 1199
+    },
+    {
+      "month": "2014-05",
+      "count": 1309
+    },
+    {
+      "month": "2014-06",
+      "count": 1175
+    },
+    {
+      "month": "2014-07",
+      "count": 1132
+    },
+    {
+      "month": "2014-08",
+      "count": 1186
+    },
+    {
+      "month": "2014-09",
+      "count": 1103
+    },
+    {
+      "month": "2014-10",
+      "count": 1302
+    },
+    {
+      "month": "2014-11",
+      "count": 1263
+    },
+    {
+      "month": "2014-12",
+      "count": 1211
+    },
+    {
+      "month": "2015-01",
+      "count": 1259
+    },
+    {
+      "month": "2015-02",
+      "count": 1247
+    },
+    {
+      "month": "2015-03",
+      "count": 1469
+    },
+    {
+      "month": "2015-04",
+      "count": 1338
+    },
+    {
+      "month": "2015-05",
+      "count": 1417
+    },
+    {
+      "month": "2015-06",
+      "count": 1169
+    },
+    {
+      "month": "2015-07",
+      "count": 1301
+    },
+    {
+      "month": "2015-08",
+      "count": 1177
+    },
+    {
+      "month": "2015-09",
+      "count": 1153
+    },
+    {
+      "month": "2015-10",
+      "count": 1414
+    },
+    {
+      "month": "2015-11",
+      "count": 1296
+    },
+    {
+      "month": "2015-12",
+      "count": 1444
+    },
+    {
+      "month": "2016-01",
+      "count": 1238
+    },
+    {
+      "month": "2016-02",
+      "count": 1402
+    },
+    {
+      "month": "2016-03",
+      "count": 1412
+    },
+    {
+      "month": "2016-04",
+      "count": 1408
+    },
+    {
+      "month": "2016-05",
+      "count": 1430
+    },
+    {
+      "month": "2016-06",
+      "count": 1279
+    },
+    {
+      "month": "2016-07",
+      "count": 1319
+    },
+    {
+      "month": "2016-08",
+      "count": 1313
+    },
+    {
+      "month": "2016-09",
+      "count": 1155
+    },
+    {
+      "month": "2016-10",
+      "count": 1283
+    },
+    {
+      "month": "2016-11",
+      "count": 1300
+    },
+    {
+      "month": "2016-12",
+      "count": 1235
+    },
+    {
+      "month": "2017-01",
+      "count": 1036
+    },
+    {
+      "month": "2017-02",
+      "count": 1194
+    },
+    {
+      "month": "2017-03",
+      "count": 1340
+    },
+    {
+      "month": "2017-04",
+      "count": 1129
+    },
+    {
+      "month": "2017-05",
+      "count": 1150
+    },
+    {
+      "month": "2017-06",
+      "count": 1073
+    },
+    {
+      "month": "2017-07",
+      "count": 1037
+    },
+    {
+      "month": "2017-08",
+      "count": 1055
+    },
+    {
+      "month": "2017-09",
+      "count": 921
+    },
+    {
+      "month": "2017-10",
+      "count": 1134
+    },
+    {
+      "month": "2017-11",
+      "count": 1178
+    },
+    {
+      "month": "2017-12",
+      "count": 1097
+    },
+    {
+      "month": "2018-01",
+      "count": 1006
+    },
+    {
+      "month": "2018-02",
+      "count": 1064
+    },
+    {
+      "month": "2018-03",
+      "count": 1219
+    },
+    {
+      "month": "2018-04",
+      "count": 1038
+    },
+    {
+      "month": "2018-05",
+      "count": 1110
+    },
+    {
+      "month": "2018-06",
+      "count": 1018
+    },
+    {
+      "month": "2018-07",
+      "count": 1058
+    },
+    {
+      "month": "2018-08",
+      "count": 1078
+    },
+    {
+      "month": "2018-09",
+      "count": 946
+    },
+    {
+      "month": "2018-10",
+      "count": 1114
+    },
+    {
+      "month": "2018-11",
+      "count": 1065
+    },
+    {
+      "month": "2018-12",
+      "count": 1036
+    },
+    {
+      "month": "2019-01",
+      "count": 1015
+    },
+    {
+      "month": "2019-02",
+      "count": 1077
+    },
+    {
+      "month": "2019-03",
+      "count": 1146
+    },
+    {
+      "month": "2019-04",
+      "count": 1072
+    },
+    {
+      "month": "2019-05",
+      "count": 1173
+    },
+    {
+      "month": "2019-06",
+      "count": 1039
+    },
+    {
+      "month": "2019-07",
+      "count": 1244
+    },
+    {
+      "month": "2019-08",
+      "count": 1270
+    },
+    {
+      "month": "2019-09",
+      "count": 1248
+    },
+    {
+      "month": "2019-10",
+      "count": 1431
+    },
+    {
+      "month": "2019-11",
+      "count": 1393
+    },
+    {
+      "month": "2019-12",
+      "count": 1273
+    },
+    {
+      "month": "2020-01",
+      "count": 1215
+    },
+    {
+      "month": "2020-02",
+      "count": 1440
+    },
+    {
+      "month": "2020-03",
+      "count": 1207
+    },
+    {
+      "month": "2020-04",
+      "count": 606
+    },
+    {
+      "month": "2020-05",
+      "count": 956
+    },
+    {
+      "month": "2020-06",
+      "count": 1054
+    },
+    {
+      "month": "2020-07",
+      "count": 934
+    },
+    {
+      "month": "2020-08",
+      "count": 633
+    },
+    {
+      "month": "2020-09",
+      "count": 719
+    },
+    {
+      "month": "2020-10",
+      "count": 894
+    },
+    {
+      "month": "2020-11",
+      "count": 1252
+    },
+    {
+      "month": "2020-12",
+      "count": 1258
+    },
+    {
+      "month": "2021-01",
+      "count": 1227
+    },
+    {
+      "month": "2021-02",
+      "count": 1165
+    },
+    {
+      "month": "2021-03",
+      "count": 1545
+    },
+    {
+      "month": "2021-04",
+      "count": 1358
+    },
+    {
+      "month": "2021-05",
+      "count": 1312
+    },
+    {
+      "month": "2021-06",
+      "count": 1138
+    },
+    {
+      "month": "2021-07",
+      "count": 1131
+    },
+    {
+      "month": "2021-08",
+      "count": 882
+    },
+    {
+      "month": "2021-09",
+      "count": 814
+    },
+    {
+      "month": "2021-10",
+      "count": 973
+    },
+    {
+      "month": "2021-11",
+      "count": 1202
+    },
+    {
+      "month": "2021-12",
+      "count": 1262
+    },
+    {
+      "month": "2022-01",
+      "count": 1038
+    },
+    {
+      "month": "2022-02",
+      "count": 1265
+    },
+    {
+      "month": "2022-03",
+      "count": 1465
+    },
+    {
+      "month": "2022-04",
+      "count": 1245
+    },
+    {
+      "month": "2022-05",
+      "count": 1335
+    },
+    {
+      "month": "2022-06",
+      "count": 1166
+    },
+    {
+      "month": "2022-07",
+      "count": 1227
+    },
+    {
+      "month": "2022-08",
+      "count": 1248
+    },
+    {
+      "month": "2022-09",
+      "count": 1185
+    },
+    {
+      "month": "2022-10",
+      "count": 1272
+    },
+    {
+      "month": "2022-11",
+      "count": 1252
+    },
+    {
+      "month": "2022-12",
+      "count": 1334
+    },
+    {
+      "month": "2023-01",
+      "count": 1268
+    },
+    {
+      "month": "2023-02",
+      "count": 1287
+    },
+    {
+      "month": "2023-03",
+      "count": 1455
+    },
+    {
+      "month": "2023-04",
+      "count": 1239
+    },
+    {
+      "month": "2023-05",
+      "count": 1348
+    },
+    {
+      "month": "2023-06",
+      "count": 1191
+    },
+    {
+      "month": "2023-07",
+      "count": 1366
+    },
+    {
+      "month": "2023-08",
+      "count": 1273
+    },
+    {
+      "month": "2023-09",
+      "count": 1279
+    },
+    {
+      "month": "2023-10",
+      "count": 1290
+    },
+    {
+      "month": "2023-11",
+      "count": 1328
+    },
+    {
+      "month": "2023-12",
+      "count": 1208
+    },
+    {
+      "month": "2024-01",
+      "count": 1108
+    },
+    {
+      "month": "2024-02",
+      "count": 1319
+    },
+    {
+      "month": "2024-03",
+      "count": 1394
+    },
+    {
+      "month": "2024-04",
+      "count": 1299
+    },
+    {
+      "month": "2024-05",
+      "count": 1394
+    },
+    {
+      "month": "2024-06",
+      "count": 1143
+    },
+    {
+      "month": "2024-07",
+      "count": 1164
+    },
+    {
+      "month": "2024-08",
+      "count": 1181
+    },
+    {
+      "month": "2024-09",
+      "count": 1006
+    },
+    {
+      "month": "2024-10",
+      "count": 1232
+    },
+    {
+      "month": "2024-11",
+      "count": 1264
+    },
+    {
+      "month": "2024-12",
+      "count": 1128
+    },
+    {
+      "month": "2025-01",
+      "count": 1112
+    },
+    {
+      "month": "2025-02",
+      "count": 1148
+    },
+    {
+      "month": "2025-03",
+      "count": 1364
+    },
+    {
+      "month": "2025-04",
+      "count": 1131
+    },
+    {
+      "month": "2025-05",
+      "count": 1230
+    }
+  ],
+  "byHour": [
+    {
+      "hour": 0,
+      "count": 0
+    },
+    {
+      "hour": 1,
+      "count": 2056
+    },
+    {
+      "hour": 2,
+      "count": 1599
+    },
+    {
+      "hour": 3,
+      "count": 1492
+    },
+    {
+      "hour": 4,
+      "count": 1470
+    },
+    {
+      "hour": 5,
+      "count": 2662
+    },
+    {
+      "hour": 6,
+      "count": 5947
+    },
+    {
+      "hour": 7,
+      "count": 8287
+    },
+    {
+      "hour": 8,
+      "count": 12089
+    },
+    {
+      "hour": 9,
+      "count": 10000
+    },
+    {
+      "hour": 10,
+      "count": 9886
+    },
+    {
+      "hour": 11,
+      "count": 10965
+    },
+    {
+      "hour": 12,
+      "count": 14253
+    },
+    {
+      "hour": 13,
+      "count": 11410
+    },
+    {
+      "hour": 14,
+      "count": 12231
+    },
+    {
+      "hour": 15,
+      "count": 15698
+    },
+    {
+      "hour": 16,
+      "count": 15591
+    },
+    {
+      "hour": 17,
+      "count": 15611
+    },
+    {
+      "hour": 18,
+      "count": 12786
+    },
+    {
+      "hour": 19,
+      "count": 8128
+    },
+    {
+      "hour": 20,
+      "count": 5916
+    },
+    {
+      "hour": 21,
+      "count": 5499
+    },
+    {
+      "hour": 22,
+      "count": 4575
+    },
+    {
+      "hour": 23,
+      "count": 3543
+    }
+  ],
+  "byDay": [
+    {
+      "day": "Monday",
+      "count": 26091
+    },
+    {
+      "day": "Tuesday",
+      "count": 27750
+    },
+    {
+      "day": "Wednesday",
+      "count": 28673
+    },
+    {
+      "day": "Thursday",
+      "count": 29019
+    },
+    {
+      "day": "Friday",
+      "count": 30257
+    },
+    {
+      "day": "Saturday",
+      "count": 26748
+    },
+    {
+      "day": "Sunday",
+      "count": 23156
+    }
+  ],
+  "bySeverity": [
+    {
+      "severity": "Other injury accident",
+      "count": 121185
+    },
+    {
+      "severity": "Serious injury accident",
+      "count": 67298
+    },
+    {
+      "severity": "Fatal accident",
+      "count": 3207
+    },
+    {
+      "severity": "Non injury accident",
+      "count": 4
+    }
+  ],
+  "byType": [
+    {
+      "type": "Collision with vehicle",
+      "count": 124658
+    },
+    {
+      "type": "Collision with a fixed object",
+      "count": 28785
+    },
+    {
+      "type": "Struck Pedestrian",
+      "count": 15781
+    },
+    {
+      "type": "Vehicle overturned (no collision)",
+      "count": 9011
+    },
+    {
+      "type": "No collision and no object struck",
+      "count": 7913
+    },
+    {
+      "type": "Struck animal",
+      "count": 2095
+    },
+    {
+      "type": "collision with some other object",
+      "count": 2005
+    },
+    {
+      "type": "Fall from or in moving vehicle",
+      "count": 1239
+    },
+    {
+      "type": "Other accident",
+      "count": 207
+    }
+  ],
+  "byLight": [
+    {
+      "condition": "Day",
+      "count": 128596
+    },
+    {
+      "condition": "Dark Street lights on",
+      "count": 29241
+    },
+    {
+      "condition": "Dusk/Dawn",
+      "count": 16081
+    },
+    {
+      "condition": "Dark No street lights",
+      "count": 10059
+    },
+    {
+      "condition": "Unk.",
+      "count": 5127
+    },
+    {
+      "condition": "Dark Street lights unknown",
+      "count": 2179
+    },
+    {
+      "condition": "Dark Street lights off",
+      "count": 411
+    }
+  ],
+  "bySpeedZone": [
+    {
+      "zone": "60 km/hr",
+      "count": 62682
+    },
+    {
+      "zone": "50 km/hr",
+      "count": 31611
+    },
+    {
+      "zone": "80 km/hr",
+      "count": 28965
+    },
+    {
+      "zone": "100 km/hr",
+      "count": 27003
+    },
+    {
+      "zone": "Not known",
+      "count": 12547
+    },
+    {
+      "zone": "40 km/hr",
+      "count": 12303
+    },
+    {
+      "zone": "70 km/hr",
+      "count": 12092
+    },
+    {
+      "zone": "110 km/hr",
+      "count": 1975
+    },
+    {
+      "zone": "Camping grounds or off road",
+      "count": 1252
+    },
+    {
+      "zone": "90 km/hr",
+      "count": 498
+    },
+    {
+      "zone": "30km/hr",
+      "count": 386
+    },
+    {
+      "zone": "Other speed limit",
+      "count": 360
+    },
+    {
+      "zone": "75 km/hr",
+      "count": 20
+    }
+  ],
+  "byRegion": [
+    {
+      "region": "INNER METRO",
+      "total": 76004,
+      "fatal": 628
+    },
+    {
+      "region": "GREATER METRO",
+      "total": 61097,
+      "fatal": 836
+    },
+    {
+      "region": "BARWON SOUTH WEST",
+      "total": 13244,
+      "fatal": 317
+    },
+    {
+      "region": "HUME",
+      "total": 11861,
+      "fatal": 467
+    },
+    {
+      "region": "GIPPSLAND",
+      "total": 10363,
+      "fatal": 326
+    },
+    {
+      "region": "LODDON MALLEE",
+      "total": 10210,
+      "fatal": 341
+    },
+    {
+      "region": "GRAMPIANS",
+      "total": 8914,
+      "fatal": 292
+    },
+    {
+      "region": "METROPOLITAN SOUTH EAST REGION",
+      "total": 1,
+      "fatal": 0
+    }
+  ],
+  "byLga": [
+    {
+      "lga": "MELBOURNE",
+      "total": 10005,
+      "fatal": 47,
+      "lat": -37.793613,
+      "lng": 144.94745
+    },
+    {
+      "lga": "CASEY",
+      "total": 8654,
+      "fatal": 97,
+      "lat": -38.028095,
+      "lng": 145.32198
+    },
+    {
+      "lga": "GEELONG",
+      "total": 7505,
+      "fatal": 100,
+      "lat": -38.18281,
+      "lng": 144.35417
+    },
+    {
+      "lga": "HUME",
+      "total": 6912,
+      "fatal": 67,
+      "lat": -37.66451,
+      "lng": 144.92844
+    },
+    {
+      "lga": "DANDENONG",
+      "total": 6607,
+      "fatal": 61,
+      "lat": -38.03192,
+      "lng": 145.21407
+    },
+    {
+      "lga": "BRIMBANK",
+      "total": 5925,
+      "fatal": 84,
+      "lat": -37.756413,
+      "lng": 144.8325
+    },
+    {
+      "lga": "MONASH",
+      "total": 5743,
+      "fatal": 66,
+      "lat": -37.91995,
+      "lng": 145.17307
+    },
+    {
+      "lga": "WHITTLESEA",
+      "total": 5681,
+      "fatal": 64,
+      "lat": -37.651882,
+      "lng": 145.02371
+    },
+    {
+      "lga": "MORELAND",
+      "total": 5264,
+      "fatal": 34,
+      "lat": -37.740784,
+      "lng": 144.9611
+    },
+    {
+      "lga": "YARRA RANGES",
+      "total": 5228,
+      "fatal": 97,
+      "lat": -37.775345,
+      "lng": 145.33038
+    },
+    {
+      "lga": "WYNDHAM",
+      "total": 5052,
+      "fatal": 84,
+      "lat": -37.87464,
+      "lng": 144.59221
+    },
+    {
+      "lga": "DAREBIN",
+      "total": 4620,
+      "fatal": 31,
+      "lat": -37.758785,
+      "lng": 144.99313
+    },
+    {
+      "lga": "KINGSTON",
+      "total": 4595,
+      "fatal": 55,
+      "lat": -37.94423,
+      "lng": 145.09708
+    },
+    {
+      "lga": "YARRA",
+      "total": 4326,
+      "fatal": 22,
+      "lat": -37.825333,
+      "lng": 144.99478
+    },
+    {
+      "lga": "STONNINGTON",
+      "total": 4216,
+      "fatal": 23,
+      "lat": -37.84474,
+      "lng": 144.99455
+    },
+    {
+      "lga": "BOROONDARA",
+      "total": 4175,
+      "fatal": 35,
+      "lat": -37.815014,
+      "lng": 145.09938
+    },
+    {
+      "lga": "MORNINGTON PENINSULA",
+      "total": 3969,
+      "fatal": 80,
+      "lat": -38.174965,
+      "lng": 145.09875
+    },
+    {
+      "lga": "WHITEHORSE",
+      "total": 3866,
+      "fatal": 32,
+      "lat": -37.8257,
+      "lng": 145.12239
+    },
+    {
+      "lga": "PORT PHILLIP",
+      "total": 3866,
+      "fatal": 21,
+      "lat": -37.86536,
+      "lng": 144.99124
+    },
+    {
+      "lga": "MELTON",
+      "total": 3787,
+      "fatal": 61,
+      "lat": -37.737682,
+      "lng": 144.57632
+    },
+    {
+      "lga": "BENDIGO",
+      "total": 3760,
+      "fatal": 73,
+      "lat": -36.77236,
+      "lng": 144.37726
+    },
+    {
+      "lga": "KNOX",
+      "total": 3711,
+      "fatal": 42,
+      "lat": -37.928867,
+      "lng": 145.26512
+    },
+    {
+      "lga": "BALLARAT",
+      "total": 3608,
+      "fatal": 43,
+      "lat": -37.558075,
+      "lng": 143.89183
+    },
+    {
+      "lga": "GLEN EIRA",
+      "total": 3510,
+      "fatal": 25,
+      "lat": -37.904846,
+      "lng": 145.04662
+    },
+    {
+      "lga": "FRANKSTON",
+      "total": 3450,
+      "fatal": 48,
+      "lat": -38.13732,
+      "lng": 145.12386
+    },
+    {
+      "lga": "CARDINIA",
+      "total": 3243,
+      "fatal": 76,
+      "lat": -38.078625,
+      "lng": 145.48929
+    },
+    {
+      "lga": "MOONEE VALLEY",
+      "total": 3201,
+      "fatal": 28,
+      "lat": -37.729656,
+      "lng": 144.87053
+    },
+    {
+      "lga": "HOBSONS BAY",
+      "total": 2794,
+      "fatal": 28,
+      "lat": -37.85726,
+      "lng": 144.88307
+    },
+    {
+      "lga": "MARIBYRNONG",
+      "total": 2716,
+      "fatal": 31,
+      "lat": -37.80797,
+      "lng": 144.8844
+    },
+    {
+      "lga": "MAROONDAH",
+      "total": 2707,
+      "fatal": 28,
+      "lat": -37.77407,
+      "lng": 145.29329
+    },
+    {
+      "lga": "BANYULE",
+      "total": 2705,
+      "fatal": 23,
+      "lat": -37.71447,
+      "lng": 145.0828
+    },
+    {
+      "lga": "BAW BAW",
+      "total": 2353,
+      "fatal": 58,
+      "lat": -38.029457,
+      "lng": 146.07791
+    },
+    {
+      "lga": "BAYSIDE",
+      "total": 2308,
+      "fatal": 21,
+      "lat": -37.898327,
+      "lng": 144.99431
+    },
+    {
+      "lga": "MANNINGHAM",
+      "total": 2220,
+      "fatal": 23,
+      "lat": -37.73867,
+      "lng": 145.25778
+    },
+    {
+      "lga": "SHEPPARTON",
+      "total": 2097,
+      "fatal": 86,
+      "lat": -36.38162,
+      "lng": 145.40334
+    },
+    {
+      "lga": "LATROBE",
+      "total": 2039,
+      "fatal": 63,
+      "lat": -38.206078,
+      "lng": 146.51962
+    },
+    {
+      "lga": "MITCHELL",
+      "total": 1846,
+      "fatal": 55,
+      "lat": -37.508106,
+      "lng": 144.9508
+    },
+    {
+      "lga": "EAST GIPPSLAND",
+      "total": 1831,
+      "fatal": 62,
+      "lat": -37.91926,
+      "lng": 147.72485
+    },
+    {
+      "lga": "WELLINGTON",
+      "total": 1791,
+      "fatal": 56,
+      "lat": -37.595284,
+      "lng": 146.68935
+    },
+    {
+      "lga": "NILLUMBIK",
+      "total": 1769,
+      "fatal": 27,
+      "lat": -37.607765,
+      "lng": 145.13776
+    },
+    {
+      "lga": "MILDURA",
+      "total": 1462,
+      "fatal": 37,
+      "lat": -34.301033,
+      "lng": 142.1948
+    },
+    {
+      "lga": "MURRINDINDI",
+      "total": 1399,
+      "fatal": 57,
+      "lat": -37.4528,
+      "lng": 145.43094
+    },
+    {
+      "lga": "MOORABOOL",
+      "total": 1392,
+      "fatal": 46,
+      "lat": -37.63514,
+      "lng": 144.43663
+    },
+    {
+      "lga": "MACEDON RANGES",
+      "total": 1381,
+      "fatal": 49,
+      "lat": -37.43473,
+      "lng": 144.53249
+    },
+    {
+      "lga": "SURF COAST",
+      "total": 1250,
+      "fatal": 31,
+      "lat": -38.32281,
+      "lng": 144.31648
+    },
+    {
+      "lga": "SOUTH GIPPSLAND",
+      "total": 1238,
+      "fatal": 52,
+      "lat": -38.39467,
+      "lng": 146.16563
+    },
+    {
+      "lga": "CAMPASPE",
+      "total": 1226,
+      "fatal": 60,
+      "lat": -36.198967,
+      "lng": 144.94821
+    },
+    {
+      "lga": "COLAC OTWAY",
+      "total": 1169,
+      "fatal": 41,
+      "lat": -38.75574,
+      "lng": 143.62148
+    },
+    {
+      "lga": "BASS COAST",
+      "total": 1075,
+      "fatal": 32,
+      "lat": -38.539856,
+      "lng": 145.55655
+    },
+    {
+      "lga": "WANGARATTA",
+      "total": 971,
+      "fatal": 37,
+      "lat": -36.350456,
+      "lng": 146.31076
+    }
+  ]
+}
